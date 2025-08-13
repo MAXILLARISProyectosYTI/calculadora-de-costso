@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculador de Costos - Campañas Facebook</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .input-glow:focus {
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .result-appear {
+            animation: slideUp 0.5s ease-out;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .number-input {
+            -moz-appearance: textfield;
+        }
+        .number-input::-webkit-outer-spin-button,
+        .number-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen py-8 px-4">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-4 glass-effect">
+                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+            </div>
+            <h1 class="text-4xl font-bold text-white mb-2">Calculador de Costos</h1>
+            <p class="text-white/80 text-lg">Campañas de Facebook Messenger</p>
+        </div>
+
+        <!-- Main Calculator Card -->
+        <div class="glass-effect rounded-3xl p-8 card-hover mb-8">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Input Section -->
+                <div class="space-y-6">
+                    <h2 class="text-2xl font-semibold text-white mb-6">Configuración de Campaña</h2>
+                    
+                    <!-- Tipo de Mensaje -->
+                    <div>
+                        <label class="block text-white/90 font-medium mb-3">Tipo de Mensaje</label>
+                        <div class="space-y-3">
+                            <label class="flex items-center cursor-pointer group">
+                                <input type="radio" name="messageType" value="0.02" class="sr-only" checked>
+                                <div class="w-5 h-5 rounded-full border-2 border-white/30 mr-3 flex items-center justify-center group-hover:border-white/50 transition-colors">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-white opacity-0 group-hover:opacity-50 transition-opacity radio-dot"></div>
+                                </div>
+                                <span class="text-white/90 group-hover:text-white transition-colors">Utilitario - $0.02 USD</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer group">
+                                <input type="radio" name="messageType" value="0.02" class="sr-only">
+                                <div class="w-5 h-5 rounded-full border-2 border-white/30 mr-3 flex items-center justify-center group-hover:border-white/50 transition-colors">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-white opacity-0 group-hover:opacity-50 transition-opacity radio-dot"></div>
+                                </div>
+                                <span class="text-white/90 group-hover:text-white transition-colors">Autentificador - $0.02 USD</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer group">
+                                <input type="radio" name="messageType" value="0.08" class="sr-only">
+                                <div class="w-5 h-5 rounded-full border-2 border-white/30 mr-3 flex items-center justify-center group-hover:border-white/50 transition-colors">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-white opacity-0 group-hover:opacity-50 transition-opacity radio-dot"></div>
+                                </div>
+                                <span class="text-white/90 group-hover:text-white transition-colors">Marketing - $0.08 USD</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Mensajes por día -->
+                    <div>
+                        <label class="block text-white/90 font-medium mb-2">Mensajes por día</label>
+                        <input type="number" id="messagesPerDay" min="1" placeholder="15" 
+                               class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none input-glow transition-all number-input">
+                    </div>
+
+                    <!-- Días de campaña -->
+                    <div>
+                        <label class="block text-white/90 font-medium mb-2">Días de campaña</label>
+                        <input type="number" id="campaignDays" min="1" placeholder="2" 
+                               class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none input-glow transition-all number-input">
+                    </div>
+
+                    <!-- Total de números -->
+                    <div>
+                        <label class="block text-white/90 font-medium mb-2">Total de números</label>
+                        <input type="number" id="totalNumbers" min="1" placeholder="10" 
+                               class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none input-glow transition-all number-input">
+                    </div>
+                </div>
+
+                <!-- Result Section -->
+                <div class="flex flex-col justify-center">
+                    <div class="text-center">
+                        <div class="glass-effect rounded-2xl p-6 mb-4">
+                            <h3 class="text-white/80 text-sm font-medium mb-2">COSTO TOTAL</h3>
+                            <div id="totalCost" class="text-4xl font-bold text-white mb-2">$0.00</div>
+                            <div class="text-white/60 text-sm">USD</div>
+                        </div>
+
+                        <!-- Breakdown -->
+                        <div id="breakdown" class="glass-effect rounded-xl p-4 text-left opacity-0 transition-opacity">
+                            <h4 class="text-white/80 font-medium mb-3 text-center">Desglose del Cálculo</h4>
+                            <div class="space-y-2 text-sm text-white/70">
+                                <div class="flex justify-between">
+                                    <span>Tipo de mensaje:</span>
+                                    <span id="messageTypeText">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Mensajes/día:</span>
+                                    <span id="messagesText">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Días:</span>
+                                    <span id="daysText">-</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Números:</span>
+                                    <span id="numbersText">-</span>
+                                </div>
+                                <hr class="border-white/20 my-2">
+                                <div class="flex justify-between font-medium text-white">
+                                    <span>Total:</span>
+                                    <span id="formulaText">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Cards -->
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass-effect rounded-2xl p-6 card-hover text-center">
+                <div class="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-6 h-6 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-white font-semibold mb-2">Utilitario</h3>
+                <p class="text-white/70 text-sm">Mensajes de servicio y notificaciones</p>
+                <div class="text-green-300 font-bold mt-2">$0.02 USD</div>
+            </div>
+
+            <div class="glass-effect rounded-2xl p-6 card-hover text-center">
+                <div class="w-12 h-12 bg-yellow-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-6 h-6 text-yellow-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-white font-semibold mb-2">Autentificador</h3>
+                <p class="text-white/70 text-sm">Códigos de verificación y autenticación</p>
+                <div class="text-green-300 font-bold mt-2">$0.02 USD</div>
+            </div>
+
+            <div class="glass-effect rounded-2xl p-6 card-hover text-center">
+                <div class="w-12 h-12 bg-purple-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-6 h-6 text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-white font-semibold mb-2">Marketing</h3>
+                <p class="text-white/70 text-sm">Promociones y campañas publicitarias</p>
+                <div class="text-green-300 font-bold mt-2">$0.08 USD</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables para el cálculo
+        let messageTypeRate = 0.02;
+        
+        // Elementos del DOM
+        const messagesInput = document.getElementById('messagesPerDay');
+        const daysInput = document.getElementById('campaignDays');
+        const numbersInput = document.getElementById('totalNumbers');
+        const totalCostElement = document.getElementById('totalCost');
+        const breakdownElement = document.getElementById('breakdown');
+        
+        // Elementos del desglose
+        const messageTypeText = document.getElementById('messageTypeText');
+        const messagesText = document.getElementById('messagesText');
+        const daysText = document.getElementById('daysText');
+        const numbersText = document.getElementById('numbersText');
+        const formulaText = document.getElementById('formulaText');
+
+        // Función para actualizar el radio button seleccionado visualmente
+        function updateRadioSelection() {
+            document.querySelectorAll('input[name="messageType"]').forEach((radio, index) => {
+                const dot = radio.parentElement.querySelector('.radio-dot');
+                if (radio.checked) {
+                    dot.style.opacity = '1';
+                    radio.parentElement.querySelector('span').classList.add('text-white');
+                    radio.parentElement.querySelector('span').classList.remove('text-white/90');
+                } else {
+                    dot.style.opacity = '0';
+                    radio.parentElement.querySelector('span').classList.remove('text-white');
+                    radio.parentElement.querySelector('span').classList.add('text-white/90');
+                }
+            });
+        }
+
+        // Función para calcular el costo total
+        function calculateCost() {
+            const messagesPerDay = parseInt(messagesInput.value) || 0;
+            const campaignDays = parseInt(daysInput.value) || 0;
+            const totalNumbers = parseInt(numbersInput.value) || 0;
+            
+            const totalCost = messageTypeRate * messagesPerDay * campaignDays * totalNumbers;
+            
+            // Actualizar el costo total
+            totalCostElement.textContent = `$${totalCost.toFixed(2)}`;
+            totalCostElement.classList.add('result-appear');
+            
+            // Actualizar desglose
+            const messageTypeNames = {
+                0.02: 'Utilitario/Autentificador',
+                0.08: 'Marketing'
+            };
+            
+            messageTypeText.textContent = `${messageTypeNames[messageTypeRate]} ($${messageTypeRate})`;
+            messagesText.textContent = messagesPerDay;
+            daysText.textContent = campaignDays;
+            numbersText.textContent = totalNumbers;
+            formulaText.textContent = `${messagesPerDay} × ${campaignDays} × ${totalNumbers} × $${messageTypeRate} = $${totalCost.toFixed(2)}`;
+            
+            // Mostrar desglose si hay valores
+            if (messagesPerDay > 0 || campaignDays > 0 || totalNumbers > 0) {
+                breakdownElement.style.opacity = '1';
+                breakdownElement.classList.add('result-appear');
+            } else {
+                breakdownElement.style.opacity = '0';
+            }
+            
+            // Remover clase de animación después de un tiempo
+            setTimeout(() => {
+                totalCostElement.classList.remove('result-appear');
+                breakdownElement.classList.remove('result-appear');
+            }, 500);
+        }
+
+        // Event listeners para radio buttons
+        document.querySelectorAll('input[name="messageType"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                messageTypeRate = parseFloat(this.value);
+                updateRadioSelection();
+                calculateCost();
+            });
+        });
+
+        // Event listeners para inputs
+        [messagesInput, daysInput, numbersInput].forEach(input => {
+            input.addEventListener('input', calculateCost);
+        });
+
+        // Inicializar
+        updateRadioSelection();
+        calculateCost();
+
+        // Efecto de hover para las cards
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
